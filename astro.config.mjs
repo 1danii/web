@@ -9,9 +9,13 @@ export default defineConfig({
   integrations: [react({ compiler: true })],
   output: "static",
   site: "https://dani.pw",
+  trailingSlash: "never",
   prefetch: {
     prefetchAll: true,
     defaultStrategy: "hover",
+  },
+  experimental: {
+    clientPrerender: true,
   },
   vite: {
     plugins: [tailwindcss()],

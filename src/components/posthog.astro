@@ -29,7 +29,17 @@
     function startLater() {
       setTimeout(start, 4000);
     }
-    if (document.readyState === "complete") startLater();
-    else addEventListener("load", startLater, { once: true });
+    function whenLoaded() {
+      if (document.readyState === "complete") startLater();
+      else addEventListener("load", startLater, { once: true });
+    }
+    // A page prerendered on hover may never be opened, so it waits to be shown before counting a view.
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", whenLoaded, {
+        once: true,
+      });
+    } else {
+      whenLoaded();
+    }
   })();
 </script>
