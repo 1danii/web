@@ -32,12 +32,14 @@ body {
   display: inline-block;
   vertical-align: middle;
   width: var(--size);
-  margin: calc(var(--size) * -0.499) calc(var(--size) * -0.041 + var(--inline-gap, 6px))
+  margin: calc(var(--size) * -0.499)
+    calc(var(--size) * -0.041 + var(--inline-gap, 6px))
     calc(var(--size) * -0.501) calc(var(--size) * -0.041);
 }
 
 .stage--inline.stage--bare {
-  margin: calc(var(--size) * -0.5176) calc(var(--size) * -0.1289 + var(--inline-gap, 6px))
+  margin: calc(var(--size) * -0.5176)
+    calc(var(--size) * -0.1289 + var(--inline-gap, 6px))
     calc(var(--size) * -0.4824) calc(var(--size) * -0.1211);
 }
 
@@ -148,8 +150,10 @@ body {
    * in Wonder: 0 10px 15px 2px, 0 4px 6px -4px, black 10%. Scaled to the card (1 Wonder px = 33.2 / 230 cqw).
    */
   box-shadow:
-    0 calc(1.4435cqw * var(--k)) calc(2.1652cqw * var(--k)) calc(0.2887cqw * var(--k)) rgb(0 0 0 / 0.1),
-    0 calc(0.5774cqw * var(--k)) calc(0.8661cqw * var(--k)) calc(-0.5774cqw * var(--k)) rgb(0 0 0 / 0.1);
+    0 calc(1.4435cqw * var(--k)) calc(2.1652cqw * var(--k))
+      calc(0.2887cqw * var(--k)) rgb(0 0 0 / 0.1),
+    0 calc(0.5774cqw * var(--k)) calc(0.8661cqw * var(--k))
+      calc(-0.5774cqw * var(--k)) rgb(0 0 0 / 0.1);
   /*
    * Separate properties, not one transform, so the scale gets its own curve. CSS applies them as
    * translate → rotate → scale, the same order the single transform had.
@@ -181,13 +185,17 @@ body {
  */
 .tip {
   --a: calc(var(--r) + var(--lift-r));
-  --reach: calc(16.6cqw * var(--k) * (cos(var(--a)) + max(sin(var(--a)), -1 * sin(var(--a)))));
+  --reach: calc(
+    16.6cqw * var(--k) *
+      (cos(var(--a)) + max(sin(var(--a)), -1 * sin(var(--a))))
+  );
 
   position: absolute;
   left: 50%;
   top: 50%;
   transform-origin: 0 0;
-  transform: rotate(calc(-1 * var(--a))) translate(-50%, calc(-100% - var(--reach) - 4px));
+  transform: rotate(calc(-1 * var(--a)))
+    translate(-50%, calc(-100% - var(--reach) - 4px));
   pointer-events: none;
 }
 
@@ -256,22 +264,25 @@ body {
   inset: 0;
   transform-origin: 50% 86.8%;
   /* Closing (DialKit "close" folder). */
-  transition: transform var(--close-flap-duration, 400ms) var(--close-flap-ease, var(--ease-out))
-    var(--close-flap-delay, 60ms);
+  transition: transform var(--close-flap-duration, 400ms)
+    var(--close-flap-ease, var(--ease-out)) var(--close-flap-delay, 60ms);
 }
 
 /* Open (hover, keyboard focus, or DialKit's "hold open"). Values come from _dials.ts, with these as defaults. */
 .folder:is(:hover, :focus-visible, .is-open) .front {
   transform: rotateX(var(--front-tilt, -24deg));
   /* Opening (DialKit "front" folder). */
-  transition: transform var(--front-duration, 400ms) var(--front-ease, var(--ease-out));
+  transition: transform var(--front-duration, 400ms)
+    var(--front-ease, var(--ease-out));
 }
 
 /* Opening: movement on the "cards" spring, growth (inline icons) on its own "scaleTransition" spring. */
 .folder:is(:hover, :focus-visible, .is-open) .card {
-  transition-duration: var(--cards-duration, 650ms), var(--cards-duration, 650ms),
+  transition-duration:
+    var(--cards-duration, 650ms), var(--cards-duration, 650ms),
     var(--cards-scale-duration, var(--cards-duration, 650ms));
-  transition-timing-function: var(--cards-ease, var(--ease-spring)),
+  transition-timing-function:
+    var(--cards-ease, var(--ease-spring)),
     var(--cards-ease, var(--ease-spring)),
     var(--cards-scale-ease, var(--cards-ease, var(--ease-spring)));
 }
@@ -319,7 +330,9 @@ body {
   outline: 1px dashed rgb(229 72 77 / 0.5);
 }
 
-.show-hitboxes .stage--inline .folder:is(:hover, :focus-visible, .is-open)::before {
+.show-hitboxes
+  .stage--inline
+  .folder:is(:hover, :focus-visible, .is-open)::before {
   outline-style: solid;
   outline-color: rgb(229 72 77);
   background: rgb(229 72 77 / 0.06);

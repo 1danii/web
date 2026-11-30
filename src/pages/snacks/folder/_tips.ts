@@ -54,7 +54,10 @@ for (const folder of document.querySelectorAll<HTMLElement>(".folder")) {
 
   for (const card of cards) {
     card.addEventListener("pointerenter", () => {
-      card.toggleAttribute("data-instant", performance.now() - lastTipClosed < INSTANT_TIMEOUT);
+      card.toggleAttribute(
+        "data-instant",
+        performance.now() - lastTipClosed < INSTANT_TIMEOUT,
+      );
     });
     card.addEventListener("pointerleave", () => {
       // Removed now, so this tooltip still fades out normally.

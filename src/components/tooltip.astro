@@ -13,9 +13,20 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<span class:list={[tooltipPopup, tooltipMotion, "relative inline-block origin-bottom whitespace-nowrap", className]}
-  ><slot /><span
-    class:list={[tooltipArrow, "absolute -bottom-0.5 left-1/2 -translate-x-1/2"]}
-    aria-hidden="true"></span
-  ></span
+<span
+  class:list={[
+    tooltipPopup,
+    tooltipMotion,
+    "relative inline-block origin-bottom whitespace-nowrap",
+    className,
+  ]}
 >
+  <slot />
+  <span
+    class:list={[
+      tooltipArrow,
+      "absolute -bottom-0.5 left-1/2 -translate-x-1/2",
+    ]}
+    aria-hidden="true"
+  ></span>
+</span>

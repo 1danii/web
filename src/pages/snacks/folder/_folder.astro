@@ -13,7 +13,9 @@ const id = `f${inline ? "inline" : size}${bare ? "-bare" : ""}`;
 const sizeVar = bare ? "--inline-icons-size" : "--inline-folder-size";
 const stageSize = inline ? `var(${sizeVar}, ${size}px)` : `${size}px`;
 // Inline: on open the cards grow to this px width (DialKit "cardSize" overrides it). A card is 33.2% of the stage.
-const cardScaleVar = bare ? "--inline-icons-card-scale" : "--inline-folder-card-scale";
+const cardScaleVar = bare
+  ? "--inline-icons-card-scale"
+  : "--inline-folder-card-scale";
 const cardScale = `var(${cardScaleVar}, ${(32 / (size * 0.332)).toFixed(4)})`;
 
 // Positions in cqw of the 512px design frame (design px / 5.12).
@@ -89,7 +91,12 @@ const fanOffset = (card: { x: number; y: number }) =>
         style={`left: ${card.x}cqw; top: ${card.y}cqw; --r: ${card.rotate}deg; ${fanOffset(card)}`}
       >
         <img src="/tools/react.svg" alt="" draggable="false" />
-        <span class="tip" aria-hidden="true"><span class="tip-bubble">React<span class="tip-arrow" /></span></span>
+        <span class="tip" aria-hidden="true">
+          <span class="tip-bubble">
+            React
+            <span class="tip-arrow" />
+          </span>
+        </span>
       </div>
     ))}
 
