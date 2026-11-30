@@ -12,6 +12,7 @@ type Props = RoughAnnotationConfig & {
 };
 
 const { delay = 0, ...config } = Astro.props;
+const content = (await Astro.slots.render("default")).trim();
 ---
 
 {/*
@@ -23,9 +24,8 @@ const { delay = 0, ...config } = Astro.props;
   class:list={{ "whitespace-nowrap": !config.multiline }}
   data-rough-notation={JSON.stringify(config)}
   data-rough-delay={delay}
->
-  <slot />
-</span>
+  set:html={content}
+/>
 
 <script>
   import { annotate } from "rough-notation";
