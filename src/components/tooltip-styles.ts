@@ -8,8 +8,8 @@ export const tooltipPopup =
 export const tooltipArrow = "bg-foreground size-2 rotate-45";
 
 /**
- * Show/hide motion: opacity and scale, 150ms on a strong ease-out. The hidden state is opacity 0 at
+ * Show/hide motion: opacity and scale, 150ms on ease-out quint. The hidden state is opacity 0 at
  * scale 0.97, grown from the arrow; each tooltip sets that state its own way.
  */
 export const tooltipMotion =
-  "transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]";
+  "transition-[opacity,scale] duration-150 ease-out-quint";

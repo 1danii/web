@@ -50,14 +50,49 @@ interface Card {
 const cards: Card[] =
   tools.length === 3
     ? [
-        { name: "left", x: 16.41, y: 7.81, rotate: -18, lift: { x: -5.08, y: -18.75, rotate: -9 }, tool: tools[0] },
-        { name: "right", x: 50.39, y: 5.47, rotate: 14, lift: { x: 5.08, y: -21.09, rotate: 9 }, tool: tools[2] },
-        { name: "center", x: 33.4, y: 2.73, rotate: -2, lift: { x: 0, y: -25.78, rotate: 2 }, tool: tools[1] },
+        {
+          name: "left",
+          x: 16.41,
+          y: 7.81,
+          rotate: -18,
+          lift: { x: -5.08, y: -18.75, rotate: -9 },
+          tool: tools[0],
+        },
+        {
+          name: "right",
+          x: 50.39,
+          y: 5.47,
+          rotate: 14,
+          lift: { x: 5.08, y: -21.09, rotate: 9 },
+          tool: tools[2],
+        },
+        {
+          name: "center",
+          x: 33.4,
+          y: 2.73,
+          rotate: -2,
+          lift: { x: 0, y: -25.78, rotate: 2 },
+          tool: tools[1],
+        },
       ]
     : // Two logos: closer than the three-card fan's outer pair so they just touch, centred on the same spot.
       [
-        { name: "left", x: 20.66, y: 7, rotate: -14, lift: { x: -3, y: -21, rotate: -6 }, tool: tools[0] },
-        { name: "right", x: 46.15, y: 5, rotate: 11, lift: { x: 3, y: -23, rotate: 6 }, tool: tools[1] },
+        {
+          name: "left",
+          x: 20.66,
+          y: 7,
+          rotate: -14,
+          lift: { x: -3, y: -21, rotate: -6 },
+          tool: tools[0],
+        },
+        {
+          name: "right",
+          x: 46.15,
+          y: 5,
+          rotate: 11,
+          lift: { x: 3, y: -23, rotate: 6 },
+          tool: tools[1],
+        },
       ];
 
 // Half the width (and height) of a square tilted by `deg`: how far it reaches from its centre.
@@ -67,10 +102,17 @@ const reach = (half: number, deg: number) => {
 };
 
 // The resting group's bounds. The stage is exactly this wide, with zero height at its middle.
-const centres = cards.map((card) => ({ x: card.x + HALF, y: card.y + HALF, r: reach(HALF, card.rotate) }));
+const centres = cards.map((card) => ({
+  x: card.x + HALF,
+  y: card.y + HALF,
+  r: reach(HALF, card.rotate),
+}));
 const left = Math.min(...centres.map((c) => c.x - c.r));
 const right = Math.max(...centres.map((c) => c.x + c.r));
-const middle = (Math.min(...centres.map((c) => c.y - c.r)) + Math.max(...centres.map((c) => c.y + c.r))) / 2;
+const middle =
+  (Math.min(...centres.map((c) => c.y - c.r)) +
+    Math.max(...centres.map((c) => c.y + c.r))) /
+  2;
 const stageWidth = (right - left) * U;
 
 /*
@@ -103,21 +145,21 @@ const spoken = `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const phrase = (await Astro.slots.render("default")).trim();
 ---
 
-<span class="tool-fan"
-  ><span class="stage" style={`width: ${px(stageWidth)}`} aria-hidden="true"
-    >{
-        cards.map((card, i) => (
-          <span class="card" data-card={card.name} style={style(card, i)}>
-            <img src={`/tools/${card.tool.icon}.svg`} alt="" draggable="false" />
-            {/* Screen readers already get the names after the phrase. */}
-            <span class="tip" aria-hidden="true">
-              <Tooltip>{card.tool.name}</Tooltip>
-            </span>
-          </span>
-        ))
-      }</span
-  ><Fragment set:html={phrase} /><span class="sr-only"> ({spoken})</span></span
->
+<span class="tool-fan">
+  <span class="stage" style={`width: ${px(stageWidth)}`} aria-hidden="true">
+    {cards.map((card, i) => (
+      <span class="card" data-card={card.name} style={style(card, i)}>
+        <img src={`/tools/${card.tool.icon}.svg`} alt="" draggable="false" />
+        {/* Screen readers already get the names after the phrase. */}
+        <span class="tip" aria-hidden="true">
+          <Tooltip>{card.tool.name}</Tooltip>
+        </span>
+      </span>
+    ))}
+  </span>
+  <Fragment set:html={phrase} />
+  <span class="sr-only"> ({spoken})</span>
+</span>
 
 <script>
   /*
@@ -169,20 +211,8 @@ const phrase = (await Astro.slots.render("default")).trim();
 
 <style>
   .tool-fan {
-    --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
-    /* Spring (stiffness 151, damping 19, mass 1.2) sampled into linear(), lasting 858ms. */
-    --spring: linear(
-      0, 0.0087, 0.025, 0.0476, 0.0756, 0.1079, 0.1438, 0.1824, 0.2231, 0.2652, 0.3082, 0.3515, 0.3948,
-      0.4376, 0.4798, 0.5209, 0.5608, 0.5992, 0.6361, 0.6713, 0.7047, 0.7363, 0.766, 0.7939, 0.8199,
-      0.844, 0.8663, 0.8868, 0.9056, 0.9228, 0.9383, 0.9524, 0.965, 0.9763, 0.9862, 0.995, 1.0027,
-      1.0093, 1.015, 1.0198, 1.0238, 1.027, 1.0296, 1.0316, 1.0331, 1.034, 1.0346, 1.0347, 1.0346,
-      1.0341, 1.0335, 1.0326, 1.0315, 1.0304, 1.0291, 1.0277, 1.0262, 1.0248, 1.0233, 1.0218, 1.0203,
-      1.0188, 1.0173, 1.0159, 1.0146, 1.0133, 1.012, 1.0108, 1.0097, 1.0086, 1.0076, 1.0067, 1.0058,
-      1.005, 1.0043, 1.0036, 1.003, 1.0024, 1.0019, 1.0014, 1.001, 1.0006, 1.0003, 1, 0.9998, 0.9996,
-      0.9994, 0.9992, 0.9991, 0.999, 0.9989, 0.9989, 0.9988, 0.9988, 0.9988, 0.9988, 0.9988, 0.9988,
-      0.9989, 0.9989, 0.9989, 0.999, 1
-    );
-    --spring-duration: 858ms;
+    /* The length --ease-spring (globals.css) was sampled at. */
+    --spring-duration: 581.71ms;
 
     white-space: nowrap;
   }
@@ -243,10 +273,10 @@ const phrase = (await Astro.slots.render("default")).trim();
     rotate: var(--r);
     scale: 0.375;
 
-    /* Closing: one plain ease-out, the opening order reversed with the same gaps. */
+    /* Closing: one ease-out quart, the opening order reversed with the same gaps. */
     transition-property: translate, rotate, scale;
     transition-duration: 400ms;
-    transition-timing-function: var(--ease-out);
+    transition-timing-function: var(--ease-out-quart);
   }
 
   .card img {
@@ -274,7 +304,8 @@ const phrase = (await Astro.slots.render("default")).trim();
     left: 50%;
     top: 50%;
     transform-origin: 0 0;
-    transform: rotate(calc(-1 * var(--open-r))) translate(-50%, calc(-100% - var(--tip-reach) - 4px));
+    transform: rotate(calc(-1 * var(--open-r)))
+      translate(-50%, calc(-100% - var(--tip-reach) - 4px));
     pointer-events: none;
   }
 
@@ -317,19 +348,25 @@ const phrase = (await Astro.slots.render("default")).trim();
     rotate: var(--open-r);
     scale: 1;
     transition-duration: var(--spring-duration);
-    transition-timing-function: var(--spring);
+    transition-timing-function: var(--ease-spring);
+    /*
+     * Keeps each card on its own GPU layer after the spring ends. Without it the browser drops the
+     * layer and repaints the card snapped to whole pixels, so the logo shifts slightly once it settles.
+     * Only while open: a layer made at rest would be drawn at the small resting size and blur when grown.
+     */
+    will-change: translate, rotate, scale;
   }
 
   .tool-fan:hover [data-card="left"] {
-    transition-delay: 70ms;
+    transition-delay: 40ms;
   }
 
   .tool-fan:hover [data-card="center"] {
-    transition-delay: 30ms;
+    transition-delay: 0ms;
   }
 
   .tool-fan:hover [data-card="right"] {
-    transition-delay: 110ms;
+    transition-delay: 80ms;
   }
 
   @media (prefers-reduced-motion: reduce) {

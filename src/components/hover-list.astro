@@ -13,13 +13,13 @@ const { moveEase = "var(--ease-in-out)" } = Astro.props;
 
 <div
   data-hover-list
-  class="relative -mx-3"
+  class="relative -mx-2"
   style={{ "--hover-move-ease": moveEase }}
 >
   <div
     data-hover-highlight
     aria-hidden="true"
-    class="bg-gray-3 pointer-events-none absolute inset-x-0 top-0 rounded-md opacity-0 transition-[translate,opacity] duration-[300ms,200ms] ease-[var(--hover-move-ease),var(--ease-out)] motion-reduce:transition-none"
+    class="bg-gray-3 pointer-events-none absolute inset-x-0 top-0 rounded-md opacity-0 transition-[translate,opacity] duration-[300ms,200ms] ease-[var(--hover-move-ease),ease] motion-reduce:transition-none"
   ></div>
   <ul role="list" class="flex flex-col">
     <slot />
