@@ -1,0 +1,138 @@
+---
+import Layout from "@/layouts/layout.astro";
+import {
+  ProjectMedia,
+  type ProjectMediaItem,
+} from "@/components/project-media";
+import { getImage } from "astro:assets";
+import { blurhash } from "@/lib/blurhash";
+import { GitHubLogoIcon, GlobeIcon } from "@radix-ui/react-icons";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, logo, logoBg, year, role, stack, links, media } = project.data;
+const { Content } = await render(project);
+
+const icons = { github: GitHubLogoIcon, globe: GlobeIcon };
+
+const details = [
+  ...(year ? [{ label: "Year", value: year }] : []),
+  ...(role ? [{ label: "Role", value: role }] : []),
+  { label: "Stack", value: stack },
+];
+
+/** The column is at most 576px wide, the lightbox fills the screen, so the widths cover both. */
+const mediaItems: ProjectMediaItem[] = await Promise.all(
+  media.map(async (item, index): Promise<ProjectMediaItem> => {
+    if (!("image" in item)) {
+      return {
+        type: "video",
+        id: String(index),
+        src: item.video,
+        alt: item.alt,
+        width: item.width,
+        height: item.height,
+      };
+    }
+    const [image, placeholder] = await Promise.all([
+      getImage({ src: item.image, widths: [800, 1600, 2400], format: "avif" }),
+      blurhash(item.image),
+    ]);
+    return {
+      type: "image",
+      id: String(index),
+      src: image.src,
+      srcSet: image.srcSet.attribute,
+      alt: item.alt,
+      width: item.image.width,
+      height: item.image.height,
+      placeholder: placeholder.dataUrl,
+    };
+  }),
+);
+---
+
+<Layout title={title}>
+  <div class="flex flex-col gap-10">
+    <header class="animate-fade-up-mount relative flex flex-col">
+      {/* Hangs in the left margin so nothing in the column moves; below lg the margin is too narrow. */}
+      <a
+        href="/"
+        class="text-muted hover:text-foreground absolute top-0 right-full mr-16 hidden w-fit items-center gap-x-1.5 text-sm whitespace-nowrap transition-colors duration-200 ease-[ease] lg:inline-flex"
+      >
+        <span
+          aria-hidden="true"
+          class="mb-px text-base leading-none font-light"
+        >
+          ←
+        </span>
+        Back
+      </a>
+      {logo && (
+        <div
+          class="bg-background-elevated outline-border-transparent mb-4 flex size-10 items-center justify-center rounded-md shadow-xs outline-[0.5px]"
+          style={logoBg ? { backgroundColor: logoBg } : undefined}
+        >
+          <img
+            src={logo}
+            alt=""
+            width="24"
+            height="24"
+            draggable="false"
+            class="size-6"
+          />
+        </div>
+      )}
+      <h1 class="text-base font-[450]">{title}</h1>
+    </header>
+    <section class="animate-fade-up-mount fade-up-delay-1 text-sm leading-normal text-pretty">
+      <Content />
+      {links.length > 0 && (
+        <div class="mt-4 flex flex-col items-start gap-y-1">
+          {links.map(({ href, label, icon }) => {
+            const Icon = icons[icon];
+            return (
+              <a
+                {href}
+                target="_blank"
+                class="group inline-flex max-w-full items-center gap-x-1.5 font-[450]"
+              >
+                <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+                <span class="min-w-0 truncate">{label}</span>
+                <span
+                  aria-hidden="true"
+                  class="text-muted group-hover:text-foreground group-focus-visible:text-foreground mb-px shrink-0 text-base leading-none font-light transition-colors duration-200 ease-[ease]"
+                >
+                  ↗
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </section>
+    <dl class="animate-fade-up-mount fade-up-delay-2 border-border border-t text-sm leading-normal">
+      {details.map(({ label, value }) => (
+        <div class="border-border flex justify-between gap-4 border-b py-2.5">
+          <dt class="text-muted">{label}</dt>
+          <dd class="text-right">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <section class="animate-fade-up-mount fade-up-delay-3">
+      <ProjectMedia client:load {title} media={mediaItems} />
+    </section>
+  </div>
+</Layout>

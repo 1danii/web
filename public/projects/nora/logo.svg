@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 9 110 110">
+  <defs>
+    <clipPath id="sun">
+      <circle cx="64" cy="64" r="46" />
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#eeeeee" stroke-width="10" />
+  <circle cx="64" cy="114" r="57" fill="#eeeeee" clip-path="url(#sun)" />
+</svg>

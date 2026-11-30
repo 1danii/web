@@ -7,7 +7,11 @@ import RoughNotation from "@/components/rough-notation.astro";
 import RoughStar from "@/components/rough-star.astro";
 import ToolFan from "@/components/tool-fan.astro";
 import ToolIcon from "@/components/tool-icon.astro";
-import { FrameCarousel } from "@/components/frame-carousel";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <Layout>
@@ -17,7 +21,7 @@ import { FrameCarousel } from "@/components/frame-carousel";
         Daniel Pallares
         <RoughStar class="ml-1.5" color="var(--color-primary)" />
       </h1>
-      <p class="text-muted text-sm">web developer</p>
+      <p class="text-muted text-sm font-[450]">web developer</p>
     </section>
     <section class="animate-fade-up-mount fade-up-delay-1 text-sm leading-normal text-pretty">
       <p>
@@ -30,13 +34,18 @@ import { FrameCarousel } from "@/components/frame-carousel";
         >
           with care
         </RoughNotation>{" "}
-        for how they look and feel. I have experience working as a freelancer,
-        on a product at a SaaS company, and on client projects at a web agency.
+        for how they look and feel. I've freelanced, worked on a product at a
+        SaaS company, and built client projects at a web agency.
         <br />
-        <br />
-        I mainly work with{" "}
-        <ToolIcon icon="typescript" fill>TypeScript</ToolIcon> and{" "}
-        <ToolIcon icon="react" bg="#fff">React</ToolIcon>, plus{" "}
+        <br />I mainly work with{" "}
+        <ToolIcon icon="typescript" fill>
+          TypeScript
+        </ToolIcon>{" "}
+        and{" "}
+        <ToolIcon icon="react" bg="#fff">
+          React
+        </ToolIcon>
+        , plus{" "}
         <ToolFan
           tools={[
             { name: "Next.js", icon: "nextjs", bg: "#000" },
@@ -46,10 +55,9 @@ import { FrameCarousel } from "@/components/frame-carousel";
         >
           frameworks and tools
         </ToolFan>{" "}
-        around them. I also have some experience with Node.js backends, ORMs and
+        around them. I've also done some work with Node.js backends, ORMs and
         CMSs.
-        <br />
-        I spend time in{" "}
+        <br />I spend time in{" "}
         <ToolFan
           tools={[
             { name: "Figma", icon: "figma", bg: "#fff" },
@@ -61,8 +69,14 @@ import { FrameCarousel } from "@/components/frame-carousel";
         too, learning more of the design side.
       </p>
     </section>
-    <section class="animate-fade-up-mount fade-up-delay-2">
-      <ul role="list" class="grid grid-cols-[1fr_auto] gap-y-3">
+    <section
+      class="animate-fade-up-mount fade-up-delay-2"
+      aria-labelledby="experience-heading"
+    >
+      <h2 id="experience-heading" class="text-muted mb-5 text-sm font-[450]">
+        Experience
+      </h2>
+      <ul role="list" class="grid grid-cols-[1fr_auto] gap-y-4">
         <TimelineRow
           logo="/companies/giant.svg"
           title="Giant interactive"
@@ -76,14 +90,25 @@ import { FrameCarousel } from "@/components/frame-carousel";
         />
       </ul>
     </section>
-    <section class="animate-fade-up-mount fade-up-delay-3">
-      <FrameCarousel client:idle />
-    </section>
-    <section class="animate-fade-up-mount fade-up-delay-4">
+    <!-- <section class="animate-fade-up-mount fade-up-delay-3">
+      <FrameCarousel client:load frames={frames} />
+    </section> -->
+    <section
+      class="animate-fade-up-mount fade-up-delay-3"
+      aria-labelledby="projects-heading"
+    >
+      <h2 id="projects-heading" class="text-muted mb-3 text-sm font-[450]">
+        Projects
+      </h2>
       <HoverList>
-        <ProjectRow title="Lorem ipsum" href="#" />
-        <ProjectRow title="Lorem ipsum" href="#" />
-        <ProjectRow title="Lorem ipsum" href="#" />
+        {projects.map(({ id, data }) => (
+          <ProjectRow
+            title={data.title}
+            href={`/projects/${id}`}
+            logo={data.logo}
+            logoBg={data.logoBg}
+          />
+        ))}
       </HoverList>
     </section>
   </div>

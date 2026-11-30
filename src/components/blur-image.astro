@@ -1,0 +1,22 @@
+---
+/**
+ * Astro's `<Image>` for imported images, over a BlurHash placeholder made at build time.
+ * `class` styles the frame (size, radius, outline), which carries the placeholder; the
+ * image fills it. A slow image fades in over the placeholder (see the layout's script).
+ */
+import { Image } from "astro:assets";
+import type { LocalImageProps } from "astro:assets";
+import { blurhash, placeholderStyle } from "@/lib/blurhash";
+
+type Props = LocalImageProps & { src: ImageMetadata };
+
+const { src, class: className, ...props } = Astro.props;
+const placeholder = await blurhash(src);
+---
+
+<div
+  class:list={["overflow-clip", className]}
+  style={placeholderStyle(placeholder)}
+>
+  <Image {src} {...props} data-blur class="size-full object-cover" />
+</div>

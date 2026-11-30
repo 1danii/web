@@ -2,25 +2,52 @@
 interface Props {
   title: string;
   href: string;
+  /** Icon in a small tile before the title, like the timeline rows. */
+  logo?: string;
+  /** Tile background, any CSS colour. */
+  logoBg?: string;
 }
 
-const { title, href } = Astro.props;
+const { title, href, logo, logoBg } = Astro.props;
 ---
 
 <li>
   <a
     {href}
     data-hover-item
-    class="relative flex h-9 items-center gap-x-3 px-3 outline-none"
+    class="group relative flex h-10 items-center gap-x-3 px-2 outline-none"
   >
-    <span class="line-clamp-1 min-w-0 text-sm font-[450]">{title}</span>
+    <div class="flex min-w-0 items-center gap-x-2">
+      {logo && (
+        <div
+          class="bg-background-elevated outline-border-transparent flex size-6 shrink-0 items-center justify-center rounded-sm shadow-xs outline-[0.5px]"
+          style={logoBg ? { backgroundColor: logoBg } : undefined}
+        >
+          <img
+            src={logo}
+            alt=""
+            width="14"
+            height="14"
+            draggable="false"
+            class="size-3.5"
+          />
+        </div>
+      )}
+      <span class="line-clamp-1 min-w-0 text-sm font-[450]">{title}</span>
+    </div>
     <div class="h-px flex-1 bg-transparent"></div>
     <span
+      aria-hidden="true"
+      class="text-muted group-hover:text-foreground group-focus-visible:text-foreground mb-px shrink-0 text-base leading-none font-light transition-colors duration-200 ease-[ease]"
+    >
+      →
+    </span>
+    {/* <span
       aria-hidden="true"
       class="text-muted mb-px shrink-0 text-base leading-none font-light"
     >
       ↗
-    </span>
+    </span> */}
     {/* <span class="text-muted text-base font-light"></span> */}
   </a>
 </li>
