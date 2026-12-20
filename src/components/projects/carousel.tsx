@@ -1,4 +1,4 @@
-import { crisp } from "@/audio";
+import { minimal } from "@/audio";
 import { defineSound } from "@web-kits/audio";
 import { cubicBezier } from "motion";
 import { useEffect, useRef, useState, type RefObject } from "react";
@@ -21,7 +21,7 @@ export type Project = {
 
 const snapDuration = 600;
 const snapEase = cubicBezier(0.23, 1, 0.32, 1); // ease-out-quint
-const playSwitch = defineSound(crisp.tabSwitch);
+const playSwitch = defineSound(minimal.tabSwitch);
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
