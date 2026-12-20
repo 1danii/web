@@ -1,5 +1,6 @@
 ---
 title: nora
+subtitle: stock broker client
 order: 1
 logo: /projects/nora/logo.svg
 logoBg: var(--color-foreground)

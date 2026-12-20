@@ -1,16 +1,41 @@
 ---
 import Layout from "@/layouts/layout.astro";
 import TimelineRow from "@/components/timeline-row.astro";
-import ProjectRow from "@/components/project-row.astro";
-import HoverList from "@/components/hover-list.astro";
 import RoughNotation from "@/components/rough-notation.astro";
 import RoughStar from "@/components/rough-star.astro";
 import ToolFan from "@/components/tool-fan.astro";
 import ToolIcon from "@/components/tool-icon.astro";
+import { Carousel, type Project } from "@/components/projects/carousel";
+import { getImage } from "astro:assets";
+import { blurhash } from "@/lib/blurhash";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order,
+);
+
+/** Each project with its first image, at most 576px wide (the page column). */
+const projectCards: Project[] = await Promise.all(
+  projects.flatMap(({ id, data }) => {
+    const first = data.media.find((item) => "image" in item);
+    if (!first) return [];
+    return (async () => {
+      const [image, placeholder] = await Promise.all([
+        getImage({ src: first.image, widths: [600, 1200], format: "avif" }),
+        blurhash(first.image),
+      ]);
+      return {
+        title: data.title,
+        subtitle: data.subtitle,
+        href: `/projects/${id}`,
+        role: data.role,
+        src: image.src,
+        srcSet: image.srcSet.attribute,
+        alt: data.title,
+        placeholder: placeholder.dataUrl,
+      };
+    })();
+  }),
 );
 ---
 
@@ -89,26 +114,11 @@ const projects = (await getCollection("projects")).sort(
         />
       </ul>
     </section>
-    <!-- <section class="animate-fade-up-mount fade-up-delay-3">
-      <FrameCarousel client:load frames={frames} />
-    </section> -->
     <section
+      aria-label="Projects"
       class="animate-fade-up-mount fade-up-delay-3"
-      aria-labelledby="projects-heading"
     >
-      <h2 id="projects-heading" class="text-muted mb-3 text-sm font-[450]">
-        Projects
-      </h2>
-      <HoverList>
-        {projects.map(({ id, data }) => (
-          <ProjectRow
-            title={data.title}
-            href={`/projects/${id}`}
-            logo={data.logo}
-            logoBg={data.logoBg}
-          />
-        ))}
-      </HoverList>
+      <Carousel client:load projects={projectCards} />
     </section>
   </div>
 </Layout>

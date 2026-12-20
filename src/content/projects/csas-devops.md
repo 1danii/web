@@ -1,5 +1,5 @@
 ---
-title: Česká spořitelna DevOps hackathon portal
+title: DevOps hackathon portal
 order: 3
 year: "2024"
 role: Development

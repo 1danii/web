@@ -49,6 +49,30 @@ const person: WithContext<Person> = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <Posthog />
     {/*
+      Holds the entrance back while the old page fades out (see globals.css). A page restored
+      from the back/forward cache replays it. Inline, to listen before `pagereveal` fires.
+    */}
+    <script is:inline>
+      addEventListener("pagereveal", (event) => {
+        if (!event.viewTransition) return;
+        const root = document.documentElement;
+        root.dataset.pageEnter = "";
+        root.classList.add("page-transition");
+        for (const animation of document.getAnimations()) {
+          if (
+            animation.animationName === "fade-up-mount" &&
+            animation.playState === "finished"
+          ) {
+            animation.cancel();
+            animation.play();
+          }
+        }
+        event.viewTransition.finished.finally(() =>
+          root.classList.remove("page-transition"),
+        );
+      });
+    </script>
+    {/*
       Images marked `data-blur` sit over a BlurHash placeholder. One that loads within
       100ms of the page showing just appears; a slower one fades in, so the blur eases out.
       Inline in the head so it hears every load event, and it only animates, so it never

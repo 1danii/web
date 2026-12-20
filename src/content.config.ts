@@ -7,6 +7,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Short description shown after the title on the home page. */
+      subtitle: z.string().optional(),
       /** Position in the home page's list, lowest first. */
       order: z.number(),
       /** Public path of the icon shown in a tile before the title. */

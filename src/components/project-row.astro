@@ -1,6 +1,7 @@
 ---
 interface Props {
   title: string;
+  subtitle?: string;
   href: string;
   /** Icon in a small tile before the title, like the timeline rows. */
   logo?: string;
@@ -8,7 +9,7 @@ interface Props {
   logoBg?: string;
 }
 
-const { title, href, logo, logoBg } = Astro.props;
+const { title, subtitle, href, logo, logoBg } = Astro.props;
 ---
 
 <li>
@@ -33,7 +34,10 @@ const { title, href, logo, logoBg } = Astro.props;
           />
         </div>
       )}
-      <span class="line-clamp-1 min-w-0 text-sm font-[450]">{title}</span>
+      <span class="line-clamp-1 min-w-0 text-sm font-[450]">
+        {title}
+        {subtitle && <span class="text-muted font-normal">{" "}{subtitle}</span>}
+      </span>
     </div>
     <div class="h-px flex-1 bg-transparent"></div>
     <span
