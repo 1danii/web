@@ -21,7 +21,7 @@ export type Project = {
 
 const snapDuration = 600;
 const snapEase = cubicBezier(0.23, 1, 0.32, 1); // ease-out-quint
-const playSlide = defineSound(crisp.slide);
+const playSwitch = defineSound(crisp.tabSwitch);
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -85,7 +85,7 @@ function useSnapCarousel(
 
     const goTo = (next: number) => {
       const target = clamp(next, 0, count - 1);
-      if (target !== current) playSlide();
+      if (target !== current) playSwitch();
       current = target;
       setIndex(current);
       animateTo(-current * step());
