@@ -1,3 +1,5 @@
+import { crisp } from "@/audio";
+import { defineSound } from "@web-kits/audio";
 import { cubicBezier } from "motion";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ProjectTag } from "./project-tag";
@@ -19,6 +21,7 @@ export type Project = {
 
 const snapDuration = 600;
 const snapEase = cubicBezier(0.23, 1, 0.32, 1); // ease-out-quint
+const playSlide = defineSound(crisp.slide);
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -81,7 +84,9 @@ function useSnapCarousel(
     };
 
     const goTo = (next: number) => {
-      current = clamp(next, 0, count - 1);
+      const target = clamp(next, 0, count - 1);
+      if (target !== current) playSlide();
+      current = target;
       setIndex(current);
       animateTo(-current * step());
     };
