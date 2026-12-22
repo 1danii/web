@@ -47,21 +47,31 @@ export function ProjectTag({
       return;
     }
 
-    const ease = [0.23, 1, 0.32, 1] as const; // ease-out-quint
-    animate(tag, { width: [`${from}px`, `${to}px`] }, { duration: 0.35, ease });
+    const ease = [0.165, 0.84, 0.44, 1] as const; // ease-out-quart
+    const move = { duration: 0.4, ease };
+    const text = { ...move, opacity: { duration: 0.25, ease } };
+    animate(tag, { width: [`${from}px`, `${to}px`] }, move);
     animate(
       entering.current!,
-      { transform: ["translateY(-10px)", "none"], opacity: [0, 1] },
-      { duration: 0.4, ease },
+      {
+        transform: ["translateY(-16px)", "none"],
+        opacity: [0, 1],
+      },
+      text,
     );
     animate(
       leavingText,
-      { transform: ["none", "translateY(10px)"], opacity: [1, 0] },
-      { duration: 0.4, ease },
+      {
+        transform: ["none", "translateY(16px)"],
+        opacity: [1, 0],
+      },
+      text,
       // Unless a newer text already replaced this one as the leaving text.
     ).then(() => leavingRef.current === leavingText && setLeaving(null));
   }, [current]);
 
+  // Typed as a link, as TypeScript can't match one ref to both elements.
+  const Tag = (href ? "a" : "span") as "a";
   const text = "block w-max px-2 py-1 whitespace-nowrap";
   const quiet = "opacity-60";
   const content = (value: typeof current) => (
@@ -72,8 +82,7 @@ export function ProjectTag({
     </>
   );
   return (
-    // Without `href` an <a> is a plain element, like a span.
-    <a
+    <Tag
       ref={scope}
       href={href}
       // The card links already carry the names and take focus.
@@ -99,6 +108,6 @@ export function ProjectTag({
       >
         {content(current)}
       </span>
-    </a>
+    </Tag>
   );
 }

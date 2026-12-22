@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { ProjectTag } from "./project-tag";
 
 /**
- * The selected project's role. Fades in and out with a slight blur when a project has none, on
- * CSS transitions so a quick change reverses from where it is; keeps the last role while leaving.
+ * The selected project's role. Fades in and out when a project has none, on CSS transitions so a
+ * quick change reverses from where it is; keeps the last role while leaving.
  */
 export function RoleTag({ role }: { role?: string }) {
   const [shown, setShown] = useState(role);
@@ -20,7 +20,7 @@ export function RoleTag({ role }: { role?: string }) {
   if (!shown) return null;
   return (
     <span
-      className={`ease-out-quint block transition-[opacity,filter] ${leaving ? "opacity-0 blur-[2px] duration-150" : "duration-200 starting:opacity-0 starting:blur-[2px]"}`}
+      className={`ease-out-quint block transition-opacity ${leaving ? "opacity-0 duration-150" : "duration-200 starting:opacity-0"}`}
     >
       <ProjectTag
         title={shown}

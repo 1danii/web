@@ -25,7 +25,7 @@ export type ProjectVideo = {
 export type ProjectMediaItem = ProjectImage | ProjectVideo;
 
 const mediaClass =
-  "bg-background-elevated outline-border-transparent w-full rounded-lg outline-[0.5px] select-none";
+  "bg-background-elevated outline-border-transparent w-full rounded-lg outline-[0.5px] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
  * Counter, close, arrows and caption. They fade out while the image is pulled down to dismiss;

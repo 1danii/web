@@ -322,7 +322,6 @@ export function Carousel({ projects }: { projects: Project[] }) {
                       // The page column.
                       sizes="(min-width: 640px) 576px, calc(100vw - 4rem)"
                       alt={p.alt}
-                      loading="lazy"
                       decoding="async"
                       draggable={false}
                       data-blur=""

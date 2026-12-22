@@ -206,6 +206,15 @@ html[data-page-enter] {
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* Set at rest too, or `transition-colors` fades the focus ring in from the text color. */
+  a,
+  button {
+    outline-color: var(--color-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
   ::selection {
     @apply bg-border-transparent;
   }
