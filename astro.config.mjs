@@ -4,6 +4,8 @@ import react from "@astrojs/react";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import { dialkit } from "dialkit/vite";
+
 // https://astro.build/config
 export default defineConfig({
   integrations: [react({ compiler: true })],
@@ -18,7 +20,7 @@ export default defineConfig({
     clientPrerender: true,
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), dialkit()],
   },
 
   fonts: [
