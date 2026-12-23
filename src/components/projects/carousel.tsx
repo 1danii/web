@@ -283,7 +283,7 @@ function useSnapCarousel(
 }
 
 const arrowButton =
-  "bg-gray-3 enabled:hover:bg-gray-4 flex size-6 cursor-pointer disabled:cursor-default items-center justify-center rounded text-sm leading-none transition-[background-color,opacity,scale] duration-150 ease-[ease,ease,var(--ease-out-quint)] enabled:active:scale-97 disabled:opacity-40";
+  "bg-gray-3 enabled:hover:bg-gray-4 flex size-6 cursor-pointer disabled:cursor-default items-center justify-center rounded text-sm leading-none font-light transition-[background-color,opacity,scale] duration-150 ease-[ease,ease,var(--ease-out-quint)] enabled:active:scale-97 disabled:opacity-40";
 
 /**
  * Row of column-wide cards running to the viewport edges, snapping one into the page column over
