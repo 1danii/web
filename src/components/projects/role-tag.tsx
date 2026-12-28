@@ -22,11 +22,7 @@ export function RoleTag({ role }: { role?: string }) {
     <span
       className={`ease-out-quint block transition-opacity ${leaving ? "opacity-0 duration-150" : "duration-200 starting:opacity-0"}`}
     >
-      <ProjectTag
-        title={shown}
-        label="Role"
-        className="bg-gray-3 text-foreground"
-      />
+      <ProjectTag title={shown} className="bg-gray-3 text-foreground" />
     </span>
   );
 }

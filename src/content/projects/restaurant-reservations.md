@@ -2,7 +2,7 @@
 title: Restaurant reservation system
 order: 4
 year: "2024"
-role: Development
+role: Developer
 stack: Next.js, Drizzle ORM
 media:
   - image: ../../assets/projects/restaurant-form/date.png

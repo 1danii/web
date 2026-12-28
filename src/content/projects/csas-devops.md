@@ -2,7 +2,7 @@
 title: DevOps hackathon portal
 order: 3
 year: "2024"
-role: Development
+role: Developer
 stack: React, TanStack Query, TanStack Router
 links:
   - href: https://csas-devops.vercel.app/

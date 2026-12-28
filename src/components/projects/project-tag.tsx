@@ -2,19 +2,17 @@ import { useAnimate } from "motion/react-mini";
 import { useLayoutEffect, useRef, useState } from "react";
 
 /**
- * Small tag, coloured by `className`, with an optional quieter `label` before the title and
- * `detail` after it. When the text changes, the width animates to fit and the old text slides
- * down and out as the new one slides down into place.
+ * Small tag, coloured by `className`, with an optional quieter `detail` after the title. When the
+ * text changes, the width animates to fit and the old text slides down and out as the new one
+ * slides down into place.
  */
 export function ProjectTag({
   title,
-  label,
   detail,
   href,
   className,
 }: {
   title: string;
-  label?: string;
   detail?: string;
   href?: string;
   className: string;
@@ -73,12 +71,10 @@ export function ProjectTag({
   // Typed as a link, as TypeScript can't match one ref to both elements.
   const Tag = (href ? "a" : "span") as "a";
   const text = "block w-max px-2 py-1 whitespace-nowrap";
-  const quiet = "opacity-60";
   const content = (value: typeof current) => (
     <>
-      {label && <span className={quiet}>{label} </span>}
       {value.title}
-      {value.detail && <span className={quiet}> {value.detail}</span>}
+      {value.detail && <span className="opacity-60"> {value.detail}</span>}
     </>
   );
   return (
@@ -89,7 +85,7 @@ export function ProjectTag({
       aria-hidden="true"
       tabIndex={href ? -1 : undefined}
       draggable={href ? false : undefined}
-      className={`${className} relative block overflow-hidden rounded text-xs select-none ${href ? "transition-opacity duration-150 ease-[ease] hover:opacity-90" : "pointer-events-none"}`}
+      className={`${className} relative block overflow-hidden rounded text-xs font-[450] select-none ${href ? "transition-opacity duration-150 ease-[ease] hover:opacity-90" : "pointer-events-none"}`}
     >
       {/* Out of the flow, so the new title sets the height. */}
       {leaving !== null && (

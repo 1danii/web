@@ -1,8 +1,9 @@
 ---
 title: BrandCloud.pro
+subtitle: marketing site
 order: 2
 year: "2025"
-role: Development
+role: Developer
 logo: /companies/brandcloud.svg
 stack: Next.js, Payload CMS, Tailwind CSS
 links:
