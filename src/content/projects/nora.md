@@ -14,6 +14,8 @@ links:
     label: Live demo
     icon: globe
 media:
+  - image: ../../assets/projects/nora/overview.png
+    alt: nora overview with portfolio chart, holdings and market movers
   - image: ../../assets/projects/nora/landing.png
     alt: nora landing page
   - image: ../../assets/projects/nora/explore.png
