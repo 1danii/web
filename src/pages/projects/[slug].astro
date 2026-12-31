@@ -22,7 +22,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, logo, logoBg, year, role, stack, links, media } = project.data;
+const { title, logo, logoBg, logoFill, year, role, stack, links, media } =
+  project.data;
 const { Content } = await render(project);
 
 const icons = { github: GitHubLogoIcon, globe: GlobeIcon };
@@ -41,6 +42,10 @@ const mediaItems: ProjectMediaItem[] = await Promise.all(
         type: "video",
         id: String(index),
         src: item.video,
+        poster:
+          item.poster &&
+          (await getImage({ src: item.poster, width: 1600, format: "avif" }))
+            .src,
         alt: item.alt,
         width: item.width,
         height: item.height,
@@ -82,16 +87,16 @@ const mediaItems: ProjectMediaItem[] = await Promise.all(
       </a>
       {logo && (
         <div
-          class="bg-background-elevated outline-border-transparent mb-4 flex size-10 items-center justify-center rounded-md shadow-xs outline-[0.5px]"
+          class="bg-background-elevated outline-border-transparent mb-4 flex size-10 items-center justify-center overflow-clip rounded-md shadow-xs outline-[0.5px]"
           style={logoBg ? { backgroundColor: logoBg } : undefined}
         >
           <img
             src={logo}
             alt=""
-            width="24"
-            height="24"
+            width={logoFill ? 40 : 24}
+            height={logoFill ? 40 : 24}
             draggable="false"
-            class="size-6"
+            class={logoFill ? "size-full" : "size-6"}
           />
         </div>
       )}

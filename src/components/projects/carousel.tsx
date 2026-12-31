@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { ProjectTag } from "./project-tag";
 import { RoleTag } from "./role-tag";
 
-/** A project as the carousel shows it: its first image and what the tags say. */
+/** A project as the carousel shows it: its first image or video and what the tags say. */
 export type Project = {
   title: string;
   subtitle?: string;
@@ -14,6 +14,8 @@ export type Project = {
   role?: string;
   src: string;
   srcSet: string;
+  /** Plays in place of the image, which is then its poster. */
+  video?: string;
   alt: string;
   /** Data URL of a blurred preview, shown behind the image until it loads. */
   placeholder: string;
@@ -316,17 +318,31 @@ export function Carousel({ projects }: { projects: Project[] }) {
                     className="bg-background-elevated outline-border-transparent aspect-video overflow-clip rounded-md bg-cover bg-center outline-[0.5px]"
                     style={{ backgroundImage: `url(${p.placeholder})` }}
                   >
-                    <img
-                      src={p.src}
-                      srcSet={p.srcSet}
-                      // The page column.
-                      sizes="(min-width: 640px) 576px, calc(100vw - 4rem)"
-                      alt={p.alt}
-                      decoding="async"
-                      draggable={false}
-                      data-blur=""
-                      className="size-full object-cover"
-                    />
+                    {p.video ? (
+                      <video
+                        src={p.video}
+                        poster={p.src}
+                        aria-label={p.alt}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="size-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={p.src}
+                        srcSet={p.srcSet}
+                        // The page column.
+                        sizes="(min-width: 640px) 576px, calc(100vw - 4rem)"
+                        alt={p.alt}
+                        decoding="async"
+                        draggable={false}
+                        data-blur=""
+                        className="size-full object-cover"
+                      />
+                    )}
                   </div>
                 </a>
               </div>

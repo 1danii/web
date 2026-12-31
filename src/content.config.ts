@@ -15,6 +15,8 @@ const projects = defineCollection({
       logo: z.string().optional(),
       /** Tile background, any CSS colour. */
       logoBg: z.string().optional(),
+      /** The logo is a whole app icon, so it fills the tile. */
+      logoFill: z.boolean().default(false),
       year: z.string().optional(),
       role: z.string().optional(),
       stack: z.string(),
@@ -33,6 +35,8 @@ const projects = defineCollection({
           /** Videos live in `public/`, so their size is given here. */
           z.object({
             video: z.string(),
+            /** First frame, shown until the video plays. Needed to be a home page cover. */
+            poster: image().optional(),
             width: z.number(),
             height: z.number(),
             alt: z.string(),

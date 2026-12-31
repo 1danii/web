@@ -17,6 +17,8 @@ export type ProjectVideo = {
   type: "video";
   id: string;
   src: string;
+  /** First frame, shown until the video plays. */
+  poster?: string;
   alt: string;
   width: number;
   height: number;
@@ -103,6 +105,7 @@ export function ProjectMedia({
             >
               <video
                 src={item.src}
+                poster={item.poster}
                 data-video={item.id}
                 autoPlay
                 muted
@@ -176,6 +179,7 @@ export function ProjectMedia({
                     ) : (
                       <video
                         src={item.src}
+                        poster={item.poster}
                         aria-label={item.alt}
                         data-video={item.id}
                         autoPlay

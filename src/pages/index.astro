@@ -14,15 +14,16 @@ const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
-/** Each project with its first image, at most 576px wide (the page column). */
+/** Each project with its first image or video, at most 576px wide (the page column). */
 const projectCards: Project[] = await Promise.all(
   projects.flatMap(({ id, data }) => {
-    const first = data.media.find((item) => "image" in item);
-    if (!first) return [];
+    const first = data.media.find((item) => "image" in item || item.poster);
+    const cover = first && ("image" in first ? first.image : first.poster);
+    if (!cover) return [];
     return (async () => {
       const [image, placeholder] = await Promise.all([
-        getImage({ src: first.image, widths: [600, 1200], format: "avif" }),
-        blurhash(first.image),
+        getImage({ src: cover, widths: [600, 1200], format: "avif" }),
+        blurhash(cover),
       ]);
       return {
         title: data.title,
@@ -31,6 +32,7 @@ const projectCards: Project[] = await Promise.all(
         role: data.role,
         src: image.src,
         srcSet: image.srcSet.attribute,
+        video: "video" in first ? first.video : undefined,
         alt: data.title,
         placeholder: placeholder.dataUrl,
       };
